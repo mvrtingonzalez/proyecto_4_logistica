@@ -1,0 +1,157 @@
+
+version: 2
+
+models:
+  - name: dim_transportista
+    description: "Dimension de transportistas para analizar su rendimiento logistico."
+    columns:
+      - name: carrier_id
+        description: "Identificador unico del transportista. Clave primaria."
+        data_tests:
+          - unique
+          - not_null
+      - name: carrier
+        description: "Nombre del transportista."
+
+  - name: dim_servicio
+    description: "Dimension que clasifica los servicios de envio."
+    columns:
+      - name: service_id
+        description: "Identificador unico del servicio. Clave primaria."
+        data_tests:
+          - unique
+          - not_null
+      - name: service_type
+        description: "Tipo de servicio logistico."
+
+  - name: dim_pais
+    description: "Dimension de paises de origen y destino."
+    columns:
+      - name: country_id
+        description: "Identificador unico del pais. Clave primaria."
+        data_tests:
+          - unique
+          - not_null
+      - name: country_code
+        description: "Codigo del pais."
+
+  - name: dim_ruta
+    description: "Dimension que identifica las rutas logisticas."
+    columns:
+      - name: route_id
+        description: "Identificador unico de la ruta. Clave primaria."
+        data_tests:
+          - unique
+          - not_null
+      - name: origin_city
+        description: "Ciudad de origen."
+      - name: origin_country
+        description: "Pais de origen."
+      - name: dest_city
+        description: "Ciudad de destino."
+      - name: dest_country
+        description: "Pais de destino."
+
+  - name: fact_envios
+    description: "Tabla central de hechos. Contiene un registro por envio y permite analizar transportistas, servicios, rutas, entregas, SLA, costos e incidencias."
+    columns:
+      - name: order_id
+        description: "Identificador unico de cada envio."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: carrier_id
+        description: "Clave foranea hacia dim_transportista."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_transportista')
+                field: carrier_id
+
+      - name: service_id
+        description: "Clave foranea hacia dim_servicio."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_servicio')
+                field: service_id
+
+      - name: origin_country_id
+        description: "Clave foranea del pais de origen."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_pais')
+                field: country_id
+
+      - name: dest_country_id
+        description: "Clave foranea del pais de destino."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_pais')
+                field: country_id
+
+      - name: route_id
+        description: "Clave foranea hacia dim_ruta."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_ruta')
+                field: route_id
+
+      - name: carrier
+        description: "Nombre del transportista."
+      - name: service_type
+        description: "Tipo de servicio logistico."
+      - name: origin_city
+        description: "Ciudad de origen."
+      - name: origin_country
+        description: "Codigo del pais de origen."
+      - name: dest_city
+        description: "Ciudad de destino."
+      - name: dest_country
+        description: "Codigo del pais de destino."
+      - name: is_delivered
+        description: "Indica si el envio fue entregado."
+      - name: delivery_attempts_count
+        description: "Cantidad de intentos de entrega."
+      - name: shipment_created_at
+        description: "Fecha y hora de creacion del envio."
+      - name: first_delivery_attempt_at
+        description: "Fecha y hora del primer intento de entrega."
+      - name: transit_time_hours_corrected
+        description: "Tiempo de transito corregido y expresado en horas."
+      - name: sla_hours_limit
+        description: "Limite de horas establecido para cumplir el SLA."
+      - name: delay_status
+        description: "Estado de retraso del envio."
+      - name: sla_compliance
+        description: "Indica si el envio cumplio el SLA."
+      - name: shipping_cost
+        description: "Costo del envio."
+      - name: shipping_currency
+        description: "Moneda utilizada para expresar el costo."
+      - name: route_distance_km
+        description: "Distancia de la ruta en kilometros."
+      - name: costo_por_km
+        description: "Costo por kilometro del envio."
+      - name: incident_status
+        description: "Estado de las incidencias del envio."
+      - name: has_delay_flag
+        description: "Indica si el envio presenta una marca de retraso."
+      - name: has_exception_flag
+        description: "Indica si el envio presenta una excepcion."
+      - name: has_customs_issue
+        description: "Indica si existen problemas aduaneros."
+      - name: has_bad_address
+        description: "Indica si existe una direccion incorrecta."
+      - name: has_lost_flag
+        description: "Indica si el envio presenta una marca de perdida."
+

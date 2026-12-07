@@ -1,0 +1,44 @@
+# Entornos virtuales
+.venv/
+.venv-airflow/
+.venv-bigquery/
+
+# Archivos generados por Python
+__pycache__/
+*.py[cod]
+
+# dbt: archivos generados
+dbt_logistica/target/
+dbt_logistica/logs/
+dbt_logistica_bigquery/target/
+dbt_logistica_bigquery/logs/
+
+# Airflow: configuración, base de datos y registros
+airflow_home/airflow.cfg
+airflow_home/airflow.db
+airflow_home/logs/
+airflow_home/simple_auth_manager_passwords.json.generated
+
+# Archivos temporales
+*.log
+.DS_Store
+
+# Credenciales y variables de entorno
+.env
+.env.*
+!.env.example
+
+# Configuración local y credenciales
+*.key
+*.pem
+service-account*.json
+credentials*.json
+
+# Archivos de configuración local
+.python-version
+
+# Great Expectations: archivos locales y resultados generados
+gx/uncommitted/
+
+# Archivos de sistema y editores
+.vscode/

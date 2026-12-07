@@ -1,0 +1,539 @@
+{
+  "expectations": [
+    {
+      "id": "a2e3c386-0a0b-428d-a747-f1fcdfd127aa",
+      "kwargs": {
+        "column_set": [
+          "order_id",
+          "customer_id",
+          "dest_city",
+          "dest_country",
+          "origin_city",
+          "origin_country",
+          "carrier",
+          "carrier_code",
+          "service_type",
+          "shipment_created_at",
+          "is_delivered",
+          "transit_time_hours",
+          "delivery_attempts_count",
+          "first_in_transit_at",
+          "first_delivery_attempt_at",
+          "has_customs_issue",
+          "has_exception_flag",
+          "has_delay_flag",
+          "has_bad_address",
+          "dest_latitude",
+          "dest_longitude",
+          "route_distance_km",
+          "shipping_cost",
+          "shipping_currency",
+          "last_status_code",
+          "last_status_message",
+          "has_damage_flag",
+          "has_lost_flag",
+          "has_destroyed_flag",
+          "has_on_hold_flag",
+          "dest_region_type",
+          "sla_hours_limit",
+          "is_late_flag",
+          "horas_creacion_transito",
+          "horas_transito_primer_intento",
+          "horas_creacion_primer_intento"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_table_columns_to_match_set"
+    },
+    {
+      "id": "2eb81404-6934-4280-b443-9205cb29ac86",
+      "kwargs": {
+        "column": "order_id",
+        "type_": "int64"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_of_type"
+    },
+    {
+      "id": "da35bf47-9590-40c1-9d5f-2e01012f0ebe",
+      "kwargs": {
+        "column": "order_id"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "d2e059ad-15a4-40ae-a8ed-25c232f130f9",
+      "kwargs": {
+        "column": "order_id"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_unique"
+    },
+    {
+      "id": "4eab13cd-9f54-478e-b1ba-c9a8fdb6018a",
+      "kwargs": {
+        "column": "shipping_cost",
+        "min_value": 0.0
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "6a03f861-dfbf-497e-9be2-7285f97ebf41",
+      "kwargs": {
+        "column": "delivery_attempts_count",
+        "min_value": 0.0
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "dd78df72-a25e-4229-bc30-9cd7d94720dc",
+      "kwargs": {
+        "column": "route_distance_km",
+        "min_value": 0.0,
+        "strict_min": true
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "327ede60-068a-4c16-957e-ca9b2341db8c",
+      "kwargs": {
+        "column": "shipping_currency",
+        "value_set": [
+          "EUR"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "8548aee7-f074-47e1-8212-e75ee6d3c5bc",
+      "kwargs": {
+        "column": "is_delivered",
+        "value_set": [
+          true,
+          false
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "c7e2e95c-6085-4b5a-94fc-07e0cdf2a985",
+      "kwargs": {
+        "column_A": "first_delivery_attempt_at",
+        "column_B": "shipment_created_at",
+        "ignore_row_if": "either_value_is_missing",
+        "or_equal": true
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_pair_values_a_to_be_greater_than_b"
+    },
+    {
+      "id": "a4ba25b6-c789-4595-95cb-4c3fa1eb7e98",
+      "kwargs": {
+        "column": "has_customs_issue",
+        "value_set": [
+          0,
+          1
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "0a1d4527-f699-4044-be47-dbf60ab472d9",
+      "kwargs": {
+        "column": "has_exception_flag",
+        "value_set": [
+          0,
+          1
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "f49b070a-aab0-4597-9485-2585941a2df2",
+      "kwargs": {
+        "column": "has_delay_flag",
+        "value_set": [
+          0,
+          1
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "094bb2ca-7c36-44a5-8881-b7739bd66a5d",
+      "kwargs": {
+        "column": "has_bad_address",
+        "value_set": [
+          0,
+          1
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "e578fc77-0a42-4296-88a0-46ee9bdf9411",
+      "kwargs": {
+        "column": "has_damage_flag",
+        "value_set": [
+          0,
+          1
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "6f691656-c5bd-4863-9e49-363e3190b5a0",
+      "kwargs": {
+        "column": "has_lost_flag",
+        "value_set": [
+          0,
+          1
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "e7f54a08-385f-4f44-852e-c940f3532ac1",
+      "kwargs": {
+        "column": "has_destroyed_flag",
+        "value_set": [
+          0,
+          1
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "9aaef439-c97f-4a2e-93fd-bfe8dee34443",
+      "kwargs": {
+        "column": "has_on_hold_flag",
+        "value_set": [
+          0,
+          1
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "5cea8524-0ec7-4621-a6b6-b02cfeb7ca65",
+      "kwargs": {
+        "column": "is_late_flag",
+        "value_set": [
+          0,
+          1
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "8f6f79d2-dda3-449e-b879-8e6b4cb481df",
+      "kwargs": {
+        "column": "dest_city"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "beb3c9a5-4191-4f91-b126-213c7bd780dc",
+      "kwargs": {
+        "column": "dest_country"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "8d1254e7-acad-479f-ad31-21e10f089254",
+      "kwargs": {
+        "column": "origin_city"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "63d5293d-2b8c-419a-a731-490802c865db",
+      "kwargs": {
+        "column": "origin_country"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "3e9b1d0b-7f2e-4e9e-b3a8-39e6aa9991cf",
+      "kwargs": {
+        "column": "carrier"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "55d259ee-6516-418d-9bdf-2fcb40651110",
+      "kwargs": {
+        "column": "carrier_code"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "0343faf0-c2d9-4501-9bdb-fe4ccea59c7d",
+      "kwargs": {
+        "column": "service_type"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "ab3ef12b-1ed8-4562-baf6-327ff41344ff",
+      "kwargs": {
+        "column": "shipment_created_at"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "856e4bc1-1ecf-41e1-a944-1cf6561a6668",
+      "kwargs": {
+        "column": "is_delivered"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "aa13ad05-a149-41f1-bbde-41a9bcd6c55e",
+      "kwargs": {
+        "column": "delivery_attempts_count"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "3cc54cfc-f0e6-4569-85be-4153674b93fb",
+      "kwargs": {
+        "column": "first_in_transit_at"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "f553584c-e2fd-43e0-8a44-1da83a2c282a",
+      "kwargs": {
+        "column": "has_customs_issue"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "97441e92-edac-4c5d-84ff-1e1c70dbc889",
+      "kwargs": {
+        "column": "has_exception_flag"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "1fc2fa39-460e-4fc4-83eb-7f98980335e4",
+      "kwargs": {
+        "column": "has_delay_flag"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "a180190b-4ffd-4899-bddc-87dac560e4d3",
+      "kwargs": {
+        "column": "has_bad_address"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "dbb4f050-fcf4-469a-a1cf-1803ad7c4ac2",
+      "kwargs": {
+        "column": "dest_latitude"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "a7039e1a-e97f-4172-b501-5e52fda60a18",
+      "kwargs": {
+        "column": "dest_longitude"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "11f26fd2-0622-46a3-99de-5d743c071a21",
+      "kwargs": {
+        "column": "route_distance_km"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "26a09f35-00fe-48f6-95bb-6b6137777b32",
+      "kwargs": {
+        "column": "shipping_cost"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "4dc20859-c262-4c22-9804-fb062a3aa41a",
+      "kwargs": {
+        "column": "shipping_currency"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "f0f2c81b-1807-49a7-9f7f-13e6ffb2ed4a",
+      "kwargs": {
+        "column": "last_status_code"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "a34b05ab-851c-4f4f-b738-4c420e497fad",
+      "kwargs": {
+        "column": "last_status_message"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "e2a64d50-0958-4045-9093-13acdd6ef0e0",
+      "kwargs": {
+        "column": "has_damage_flag"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "ef06b2af-9876-498f-9c41-d63a1b899ae4",
+      "kwargs": {
+        "column": "has_lost_flag"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "f14cf74f-529e-4dff-a603-9afdb05e4747",
+      "kwargs": {
+        "column": "has_destroyed_flag"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "602fe9b3-0233-4522-91df-fcaf1969a781",
+      "kwargs": {
+        "column": "has_on_hold_flag"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "f1d04ba0-a476-4d47-a01b-1f5c07e722cf",
+      "kwargs": {
+        "column": "dest_region_type"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "5d826f71-fb65-4bc0-830f-2960732738f4",
+      "kwargs": {
+        "column": "sla_hours_limit"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "11445680-f8d6-4632-93ed-faffdd683cfe",
+      "kwargs": {
+        "column": "is_late_flag"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "56bbdcb0-542e-4ef6-92a8-e37da20bd6ef",
+      "kwargs": {
+        "column": "horas_creacion_transito"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    }
+  ],
+  "id": "0cff4c6a-398f-46f0-ac10-0ee7d1623166",
+  "meta": {
+    "great_expectations_version": "1.25.0"
+  },
+  "name": "shipping_events_quality",
+  "notes": null
+}

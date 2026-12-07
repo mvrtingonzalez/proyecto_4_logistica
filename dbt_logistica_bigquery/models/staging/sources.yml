@@ -1,0 +1,17 @@
+version: 2
+
+sources:
+  - name: logistics
+    database: logistica-data-engineering
+    schema: logistica_dw
+  
+    tables:
+      - name: shipping_events
+
+models:
+  - name: stg_shipping_events
+    columns: 
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
