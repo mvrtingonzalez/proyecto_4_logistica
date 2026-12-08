@@ -525,3 +525,11 @@ El pipeline realizará las siguientes tareas de manera secuencial:
 Para visualizar los resultados del proyecto, abrir el archivo `powerbi/dashboard_logistica.pbix` utilizando Power BI Desktop.
 
 Si es necesario, configurar las credenciales de acceso a Google BigQuery para consultar los datos.
+
+## 🎯 Conclusiones
+
+El proyecto permitió desarrollar un pipeline de ingeniería de datos completo, integrando herramientas para la limpieza, validación, almacenamiento, transformación y visualización de información.
+
+A través de Python, Great Expectations, BigQuery, dbt y Airflow se logró construir un flujo organizado y reproducible, finalizando con dashboards en Power BI para analizar la información logística.
+
+Además, me permitió fortalecer mis conocimientos en Python, SQL y herramientas de ingeniería de datos, comprender cómo se integran en un entorno de trabajo real y adquirir experiencia práctica en el desarrollo de procesos ETL y análisis de información.
