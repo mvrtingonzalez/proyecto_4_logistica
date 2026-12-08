@@ -125,7 +125,7 @@ Como resultado, se logró almacenar **45.649 registros** en la tabla `shipping_e
 
 Una vez almacenados los datos en BigQuery, se utilizó **dbt (Data Build Tool)** para desarrollar las transformaciones SQL y organizar la información mediante diferentes grupos de modelos, cada uno con una responsabilidad específica:
 
-![Modelo de transformaciones dbt](docs/imagenes/modelo_dbt.png)
+![Modelo de transformaciones dbt](docs/imagenes/Modelo_dbt.png)
 
 - **Staging:** contiene el modelo `stg_shipping_events`, encargado de seleccionar y organizar las columnas provenientes de la tabla original `shipping_events`, estableciendo una primera estructura para las transformaciones posteriores.
 
